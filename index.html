@@ -350,7 +350,7 @@
                     <div class="leaderboard-row flex items-center justify-between p-2.5 rounded-xl transition-all ${isUserCountry ? 'bg-amber-500/10 border border-amber-500/30' : ''}">
                         <div class="flex items-center gap-3 min-w-0">
                             <span class="rank-num text-sm font-mono w-5 text-center text-slate-400">${index + 1}</span>
-                            <span class="text-xl>${index===0?'🥇':index===1?'🥈':index===3?'🥉':index+1}</span\>\'
+                            <span class="text-xl>${index===0?'🥇':index===1?'🥈':index===2?'🥉':index+1}</span\>\'
                             <div class="flex flex-col min-w-0">
                                 <span class="text-xs font-bold text-white truncate ${isUserCountry ? 'text-amber-300' : ''}">${country.name} ${isUserCountry ? '(You)' :''}</span>
                                 <span class="text-[10px] text-slate-400 font-mono">${country.taps.toLocaleString()} taps</span>
