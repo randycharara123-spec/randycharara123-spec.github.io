@@ -19,7 +19,7 @@
         .gold-text { background:linear-gradient(180deg,#fff 0%,#ffd54f 50%,#f5b921 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
         .live-dot { animation:pulse-live 2s infinite ease-in-out; }
         @keyframes pulse-live { 50% { opacity:.5; transform:scale(.95); } }
-        .leaderboard-row { min-height:48px; }
+        .leaderboard-row { min-height:54px; }
         .leaderboard-row:nth-child(even) { background:rgba(31,18,61,.3); }
         .leaderboard-medal { width:34px; flex:0 0 34px; text-align:center; font-size:22px; line-height:1; }
         .leaderboard-country { min-width:0; }
@@ -52,8 +52,10 @@
     </div>
 
     <div class="flex-1 flex flex-col items-center justify-center my-auto py-4">
-        <button id="tapBtn" onclick="handleTap()" class="tap-btn w-56 h-56 rounded-full flex flex-col items-center justify-center active:scale-95 select-none">
-            <span class="text-5xl mb-1">🪙</span><span class="text-3xl sm:text-4xl font-black text-[#5a2e00]">TAP IT</span><span id="tapPower" class="text-[10px] text-[#8a4e00] font-bold mt-1 bg-amber-200/50 px-2 py-0.5 rounded-full">+5 TAPS</span>
+        <button id="tapBtn" onclick="handleTap()" class="tap-btn w-56 h-56 rounded-full flex flex-col items-center justify-center active:scale-95 select-none" aria-label="Tap to add one tap">
+            <span class="text-6xl font-black text-[#5a2e00] leading-none" aria-hidden="true">π</span>
+            <span class="text-3xl sm:text-4xl font-black text-[#5a2e00] mt-2">TAP IT</span>
+            <span id="tapPower" class="text-[10px] text-[#8a4e00] font-bold mt-1 bg-amber-200/50 px-2 py-0.5 rounded-full">+1 TAP</span>
         </button>
     </div>
 
@@ -64,11 +66,10 @@
 </main>
 
 <script>
-const TAP_POWER = 5;
+const TAP_POWER = 1;
 let state = {
     globalTaps: 2481927,
     selectedCountryId: 'LB',
-    boostMultiplier: 1,
     secondsRemaining: 30618,
     communities: [
         { id:'IN', name:'India', flag:'🇮🇳', taps:482190 },
@@ -82,10 +83,9 @@ let state = {
 };
 
 function handleTap() {
-    const power = TAP_POWER * state.boostMultiplier;
-    state.globalTaps += power;
+    state.globalTaps += TAP_POWER;
     const country = state.communities.find(c => c.id === state.selectedCountryId);
-    if (country) country.taps += power;
+    if (country) country.taps += TAP_POWER;
     document.getElementById('globalTapsDisplay').innerText = state.globalTaps.toLocaleString();
     renderLeaderboard();
 }
@@ -106,7 +106,10 @@ function renderLeaderboard() {
                 <div class="leaderboard-medal font-mono ${medal ? '' : 'text-xs text-slate-400'}">${medal || rankText}</div>
                 <div class="flex items-center gap-2 flex-1 leaderboard-country">
                     <span class="text-xl flex-none" aria-label="${country.name} flag">${country.flag}</span>
-                    <span class="text-xs font-bold leaderboard-name ${isUser ? 'text-amber-300' : 'text-white'}">${country.name}${isUser ? ' (You)' : ''}</span>
+                    <div class="flex flex-col min-w-0">
+                        <span class="text-xs font-bold leaderboard-name ${isUser ? 'text-amber-300' : 'text-white'}">${country.name}${isUser ? ' (You)' : ''}</span>
+                        <span class="text-[10px] text-slate-400 font-mono">${country.taps.toLocaleString()} taps in 24h</span>
+                    </div>
                 </div>
                 <div class="flex items-center gap-2 flex-none">
                     <div class="leaderboard-progress"><div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-yellow-400" style="width:${percentage}%"></div></div>
