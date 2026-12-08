@@ -27,7 +27,9 @@
                     }
                 }
             }
-        Pi.init({ version: "2.0", sandbox: true }); // use sandbox: false in production    </script>
+        };
+        Pi.init({ version: "2.0", sandbox: false });
+    </script>
     <style>
         body {
             background: linear-gradient(135deg, #2b1954 0%, #1f123d 50%, #160c2e 100%);
@@ -112,7 +114,7 @@
                 </div>
             </div>
             <div class="glass-panel p-4 rounded-2xl text-center relative overflow-hidden">
-                <span class="text-slate-400 text-[10px] uppercase tracking-wider font-semibold block mb-1">COMMITIES COMPETING</span>
+                <span class="text-slate-400 text-[10px] uppercase tracking-wider font-semibold block mb-1">COMMUNITIES COMPETING</span>
                 <span class="text-2xl sm:text-3xl font-extrabold text-white block font-mono">142</span>
                 <span class="text-[11px] text-slate-400 block mt-1">All around the world</span>
             </div>
@@ -133,15 +135,15 @@
             <div class="relative flex items-center justify-center">
                 <div class="absolute w-72 h-72 rounded-full bg-amber-500/10 animate-ping pointer-events-none"></div>
                 <div class="absolute w-60 h-60 rounded-full bg-amber-500/20 blur-xl pointer-events-none"></div>
-                <button id="tapBtn" onclick="handleTap()" class="tap-btn w-56 h-56 rounded-full flex flex-col items-center justify-center relative active:scale-95 cursor-pointer select-none border-4 border-amber-300/30">
+                <button id="tapBtn" onclick="handleTap()" class="tap-btn w-56 h-56 rounded-full flex flex-col items-center justify-center relative active:scale-95 cursor-pointer select-none">
                     <span class="text-5xl mb-1 select-none">🪙</span>
                     <span class="text-3xl sm:text-4xl font-black text-[#5a2e00] tracking-wider drop-shadow-sm select-none">TAP IT</span>
                     <span class="text-[10px] uppercase tracking-widest text-[#8a4e00] font-bold mt-1 bg-amber-200/50 px-2 py-0.5 rounded-full border border-amber-300/50">+{TAP_POWER} TAPS</span>
                 </button>
             </div>
-            
+
             <div id="feedbackContainer" class="h-8 mt-6 flex items-center justify-center">
-                <span id="feedbackText" class="text-amber-400 text-xs font-semibold text-center opacity-0 transition-opacity duration-200 transform scale-95"> Nice tap! Keep supporting Lebanon.</span>
+                <span id="feedbackText" class="text-amber-400 text-xs font-semibold text-center opacity-0 transition-opacity duration-200 transform scale-95">Nice tap! Keep supporting Lebanon.</span>
             </div>
         </div>
 
@@ -153,13 +155,12 @@
                 </div>
                 <span class="text-[10px] bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 px-2 py-0.5 rounded-full font-bold">24h challenge</span>
             </div>
-            <div id="leaderboardList" class="space-y-2">
-            </div>
+            <div id="leaderboardList" class="space-y-2"></div>
         </div>
 
         <div id="connectionModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
             <div class="glass-panel w-full max-w-sm rounded-2xl p-6 border border-slate-700 relative shadow-2xl">
-                <button onclick="toggleConnectionModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm font-bold w-7 h-7 flex items-center justify-center rounded-full bg-slate-800 border border-slate-700">×</button>
+                <button onclick="toggleConnectionModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm font-bold w-7 h-7 flex items-center justify-center rounded-full bg-slate-800/50 hover:bg-slate-800">✕</button>
                 <div class="flex items-center gap-3 mb-4">
                     <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl font-bold">✓</div>
                     <div>
@@ -173,8 +174,8 @@
                     <div class="flex justify-between text-slate-300"><span>Status:</span><span class="text-emerald-400 font-bold">Authenticated</span></div>
                 </div>
                 <div class="space-y-2">
-                    <button onclick="simulateAddPower()" class="w-full py-2 bg-gradient-to-r from-amber-500 to-yellow-500 text-[#1f123d] font-bold text-xs rounded-xl shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-1"><span>⚡</span><span>Boost Tap Power (+50)</span></button>
-                    <button onclick="resetUserData()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold text-xs rounded-xl transition-all">Reset My Stats</button>
+                    <button onclick="simulateAddPower()" class="w-full py-2 bg-gradient-to-r from-amber-500 to-yellow-500 text-[#1f123d] font-bold text-xs rounded-xl shadow-lg hover:brightness-110">Activate 2x Power</button>
+                    <button onclick="resetUserData()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold text-xs rounded-xl transition-all">Reset Stats</button>
                 </div>
             </div>
         </div>
@@ -184,7 +185,7 @@
         const CONFIG_KEY = 'pi_global_tap_config';
         const APP_VERSION = '1.0.0';
         const TAP_POWER = 5;
-        
+
         let state = {
             userTaps: 1305,
             globalTaps: 2481927,
@@ -233,7 +234,7 @@
         function initPiSDK() {
             try {
                 if (window.Pi) {
-                    window.Pi.init({ version: "2.0", sandbox: true });
+                    window.Pi.init({ version: "2.0", sandbox: false });
                     window.Pi.authenticate(['username'], function(auth) {
                         state.piUser = auth.user;
                         document.getElementById('piStatusText').innerText = `Pi: ${auth.user.username}`;
@@ -250,7 +251,7 @@
                 setupSimulatedUser();
             }
         }
-        
+
         function setupSimulatedUser() {
             const mockUser = "Pioneer #" + Math.floor(1000 + Math.random() * 9000);
             state.piUser = { username: mockUser };
@@ -268,7 +269,7 @@
                 modal.classList.add('hidden');
             }
         }
-        
+
         function simulateAddPower() {
             state.boostMultiplier += 2;
             const boostVal = TAP_POWER * state.boostMultiplier;
@@ -279,7 +280,7 @@
             toggleConnectionModal();
             triggerFeedback("Boost activated! Power surged!");
         }
-        
+
         function resetUserData() {
             state.userTaps = 0;
             state.boostMultiplier = 1;
@@ -297,12 +298,12 @@
             const effectivePower = TAP_POWER * state.boostMultiplier;
             state.userTaps += effectivePower;
             state.globalTaps += effectivePower;
-            
+
             const userCommunity = state.communities.find(c => c.id === state.selectedCountryId);
             if (userCommunity) {
                 userCommunity.taps += effectivePower;
             }
-            
+
             updateNumericDisplays();
             renderLeaderboard();
             triggerFeedback();
@@ -315,8 +316,7 @@
 
         function triggerFeedback(customMsg) {
             const feedbackText = document.getElementById('feedbackText');
-            const container = document.getElementById('feedbackContainer');
-            
+
             if (customMsg) {
                 feedbackText.innerText = customMsg;
             } else {
@@ -325,10 +325,10 @@
                 const template = FEEDBACK_MESSAGES[Math.floor(Math.random() * FEEDBACK_MESSAGES.length)];
                 feedbackText.innerText = template.replace(/{country}/g, countryName);
             }
-            
+
             feedbackText.classList.remove('opacity-0', 'scale-95');
             feedbackText.classList.add('opacity-100', 'scale-100');
-            
+
             clearTimeout(window.feedbackTimeout);
             window.feedbackTimeout = setTimeout(() => {
                 feedbackText.classList.remove('opacity-100', 'scale-100');
@@ -339,18 +339,18 @@
         function renderLeaderboard() {
             const list = document.getElementById('leaderboardList');
             state.communities.sort((a, b) => b.taps - a.taps);
-            
+
             const maxTaps = state.communities[0].taps || 1;
-            
+
             list.innerHTML = state.communities.map((country, index) => {
                 const isUserCountry = country.id === state.selectedCountryId;
                 const percentage = Math.max(8, Math.round((country.taps / maxTaps) * 100));
-                
+
                 return `
                     <div class="leaderboard-row flex items-center justify-between p-2.5 rounded-xl transition-all ${isUserCountry ? 'bg-amber-500/10 border border-amber-500/30' : ''}">
                         <div class="flex items-center gap-3 min-w-0">
                             <span class="rank-num text-sm font-mono w-5 text-center text-slate-400">${index + 1}</span>
-                            <span class="text-xl>${index===0?'🥇':index===1?'🥈':index===2?'🥉':index+1}</span\>\'
+                            <span class="text-xl">${index===0?'🥇':index===1?'🥈':index===2?'🥉':index+1}</span>
                             <div class="flex flex-col min-w-0">
                                 <span class="text-xs font-bold text-white truncate ${isUserCountry ? 'text-amber-300' : ''}">${country.name} ${isUserCountry ? '(You)' :''}</span>
                                 <span class="text-[10px] text-slate-400 font-mono">${country.taps.toLocaleString()} taps</span>
@@ -374,21 +374,21 @@
                 } else {
                     state.secondsRemaining -= 1;
                 }
-                
+
                 const hrs = String(Math.floor(state.secondsRemaining / 3600)).padStart(2, '0');
                 const mins = String(Math.floor((state.secondsRemaining % 3600) / 60)).padStart(2, '0');
                 const secs = String(state.secondsRemaining % 60).padStart(2, '0');
-                
+
                 document.getElementById('countdownDisplay').innerText = `${hrs}:${mins}:${secs}`;
             }, 1000);
-            
+
             setInterval(() => {
                 const globalIncrement = Math.floor(Math.random() * 5) + 1;
                 state.globalTaps += globalIncrement;
-                
+
                 const randomCountry = state.communities[Math.floor(Math.random() * state.communities.length)];
                 randomCountry.taps += Math.floor(Math.random() * 3) + 1;
-                
+
                 updateNumericDisplays();
                 renderLeaderboard();
             }, 4000);
